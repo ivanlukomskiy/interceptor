@@ -110,6 +110,15 @@ func WithLoggerFactory(factory logging.LoggerFactory) Option {
 	}
 }
 
+// SendSideBWEOnTargetBitrateChange sets initial target bitrate callback function
+func SendSideBWEOnTargetBitrateChange(callback func(bitrate int)) Option {
+	return func(e *SendSideBWE) error {
+		e.onTargetBitrateChange = callback
+
+		return nil
+	}
+}
+
 // NewSendSideBWE creates a new sender side bandwidth estimator.
 func NewSendSideBWE(opts ...Option) (*SendSideBWE, error) {
 	send := &SendSideBWE{
@@ -266,6 +275,8 @@ func (e *SendSideBWE) GetStats() map[string]any {
 // OnTargetBitrateChange sets the callback that is called when the target
 // bitrate in bits per second changes.
 func (e *SendSideBWE) OnTargetBitrateChange(f func(bitrate int)) {
+	e.lock.Lock()
+	defer e.lock.Unlock()
 	e.onTargetBitrateChange = f
 }
 
