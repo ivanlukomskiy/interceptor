@@ -110,7 +110,7 @@ func WithLoggerFactory(factory logging.LoggerFactory) Option {
 	}
 }
 
-// SendSideBWEOnTargetBitrateChange sets initial target bitrate callback function
+// SendSideBWEOnTargetBitrateChange sets initial target bitrate callback function.
 func SendSideBWEOnTargetBitrateChange(callback func(bitrate int)) Option {
 	return func(e *SendSideBWE) error {
 		e.onTargetBitrateChange = callback
