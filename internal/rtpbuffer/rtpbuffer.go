@@ -47,6 +47,12 @@ func NewRTPBuffer(size uint16) (*RTPBuffer, error) {
 	}, nil
 }
 
+func (r *RTPBuffer) Reset() {
+	r.packets = make([]*RetainablePacket, r.size)
+	r.highestAdded = 0
+	r.started = false
+}
+
 // Add places the RetainablePacket in the RTPBuffer.
 func (r *RTPBuffer) Add(packet *RetainablePacket) {
 	seq := packet.sequenceNumber
